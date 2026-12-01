@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "JOSVIRAL AI",
+  "short_name": "JOSVIRAL",
+  "description": "Studio intelligent de création de films, séries, chansons, clips et vidéos virales.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b14",
+  "theme_color": "#0b0b14",
+  "categories": [
+    "entertainment",
+    "music",
+    "video",
+    "productivity"
+  ]
+}
