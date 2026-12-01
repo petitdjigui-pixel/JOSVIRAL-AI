@@ -4,7 +4,10 @@ const cors = require("cors");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Autoriser notre application à communiquer avec le serveur
+// Importer les routes de création
+const creationRoutes = require("./routes/creation");
+
+// Autoriser notre application
 app.use(cors({
   origin: [
     "https://petitdjigui-pixel.github.io",
@@ -14,7 +17,7 @@ app.use(cors({
 
 app.use(express.json({ limit: "2mb" }));
 
-// Page d'accueil du serveur
+// Accueil du serveur
 app.get("/", (req, res) => {
   res.json({
     name: "JOSVIRAL AI",
@@ -24,17 +27,19 @@ app.get("/", (req, res) => {
   });
 });
 
-// Vérification de l'état du serveur
+// Vérification du serveur
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
     service: "JOSVIRAL AI",
-    status: "online",
-    message: "Serveur prêt à recevoir des requêtes."
+    status: "online"
   });
 });
 
-// Route inconnue
+// Module de création IA
+app.use("/api/creation", creationRoutes);
+
+// Routes inconnues
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -52,7 +57,7 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Démarrage du serveur
+// Démarrage
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`JOSVIRAL AI serveur démarré sur le port ${PORT}`);
+  console.log(`JOSVIRAL AI démarré sur le port ${PORT}`);
 });
