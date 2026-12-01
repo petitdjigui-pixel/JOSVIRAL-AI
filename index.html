@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b14">
+<title>JOSVIRAL AI</title>
+<style>
+:root {
+  --bg:#0b0b14;
+  --panel:#151522;
+  --panel2:#1d1b2d;
+  --gold:#e8c46a;
+  --purple:#9364ff;
+  --text:#f5f3fa;
+  --muted:#a5a1b5;
+  --border:#29263b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:255px;background:#10101b;border-right:1px solid var(--border);
+  padding:24px 15px;position:fixed;inset:0 auto 0 0;
+  overflow-y:auto;z-index:5;
+}
+.brand{padding:5px 12px 25px}
+.brand h1{font-size:22px;letter-spacing:1px;margin:0;color:var(--gold)}
+.brand p{font-size:10px;color:var(--muted);letter-spacing:2px}
+.menu-label{font-size:10px;color:var(--muted);padding:17px 12px 8px}
+.nav-btn{
+  display:flex;align-items:center;gap:12px;width:100%;
+  border:0;background:transparent;color:#c5c1d2;
+  padding:12px;border-radius:10px;text-align:left;margin:3px 0;
+}
+.nav-btn:hover,.nav-btn.active{background:#27213b;color:var(--gold)}
+.nav-btn span:first-child{width:23px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:25px;border-top:1px solid var(--border);padding-top:15px}
+.main{margin-left:255px;width:calc(100% - 255px);padding:25px 32px 50px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.topbar h2{font-size:23px;margin:0}
+.topbar p{color:var(--muted);font-size:12px;margin:6px 0 0}
+.profile{background:var(--panel);padding:10px 14px;border:1px solid var(--border);border-radius:12px}
+.profile strong{color:var(--gold)}
+.page{display:none}
+.page.active{display:block}
+.hero{
+  padding:30px;border-radius:18px;
+  background:linear-gradient(115deg,#282044,#17172b 65%,#28203c);
+  border:1px solid #40345f;margin-bottom:23px;
+}
+.hero h2{font-size:27px;margin:0 0 10px}
+.hero p{color:#d0c9df;max-width:600px;line-height:1.6}
+.gold{color:var(--gold)}
+.btn{
+  border:0;border-radius:9px;padding:12px 17px;
+  background:linear-gradient(100deg,#e8c46a,#b68b3b);
+  color:#17121b;font-weight:bold;
+}
+.btn.secondary{background:#29243b;color:var(--text);border:1px solid #403954}
+.btn.small{padding:9px 12px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:19px}
+.stat-icon{font-size:22px}
+.stat-number{font-size:26px;font-weight:bold;margin:13px 0 5px}
+.muted{color:var(--muted);font-size:12px}
+.section-title{font-size:17px;margin:28px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{min-height:150px;cursor:pointer;transition:.2s}
+.feature:hover{border-color:var(--purple);transform:translateY(-2px)}
+.feature .symbol{font-size:27px;margin-bottom:15px}
+.feature h3{font-size:15px;margin:0 0 7px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.5}
+.social-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.social{display:flex;align-items:center;gap:14px}
+.social-icon{width:48px;height:48px;display:grid;place-items:center;
+  border-radius:13px;background:#28243a;font-size:24px}
+.social-info{flex:1}
+.status{font-size:11px;color:var(--muted);margin-top:5px}
+.form-card{max-width:650px}
+.field{margin:16px 0}
+.field label{display:block;font-size:13px;margin-bottom:8px}
+.field input,.field select{
+  width:100%;padding:13px;border-radius:9px;border:1px solid var(--border);
+  color:var(--text);background:#10101b;outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--purple)}
+.notice{background:#211e32;border:1px solid #44365e;padding:14px;
+  border-radius:10px;color:#d2c9e7;font-size:12px;line-height:1.6;margin:15px 0}
+.setting-row{display:flex;align-items:center;justify-content:space-between;
+  gap:15px;padding:16px 0;border-bottom:1px solid var(--border)}
+.toggle{width:43px;height:24px;accent-color:var(--purple)}
+.empty{padding:35px;text-align:center;color:var(--muted)}
+#toast{
+  position:fixed;bottom:25px;right:25px;background:#29243b;
+  border:1px solid var(--purple);padding:14px 18px;border-radius:10px;
+  display:none;z-index:20;font-size:13px;max-width:320px;
+}
+.mobile-menu{display:none}
+@media(max-width:950px){
+  .sidebar{width:220px}.main{margin-left:220px;width:calc(100% - 220px);padding:22px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  .sidebar{display:none;width:260px;box-shadow:10px 0 40px #000}
+  .sidebar.open{display:block}
+  .main{margin:0;width:100%;padding:17px}
+  .mobile-menu{display:inline-block;background:var(--panel);color:white;border:1px solid var(--border);padding:9px 12px;border-radius:8px}
+  .topbar h2{font-size:18px}
+  .profile{font-size:11px}
+  .hero{padding:22px}
+  .hero h2{font-size:22px}
+  .grid{grid-template-columns:1fr 1fr;gap:9px}
+  .card{padding:14px}
+  .social-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <h1>JOSVIRAL AI</h1>
+    <p>CREATE • PRODUCE • PUBLISH</p>
+  </div>
+
+  <div class="menu-label">MENU PRINCIPAL</div>
+  <button class="nav-btn active" data-page="home"><span>⌂</span> Accueil</button>
+  <button class="nav-btn" data-page="cinema"><span>🎬</span> Films & séries</button>
+  <button class="nav-btn" data-page="music"><span>♫</span> Studio musical</button>
+  <button class="nav-btn" data-page="clips"><span>🎞</span> Clips vidéo</button>
+  <button class="nav-btn" data-page="viral"><span>⚡</span> Viral Factory</button>
+
+  <div class="menu-label">PUBLICATION</div>
+  <button class="nav-btn" data-page="social"><span>◎</span> Réseaux sociaux</button>
+  <button class="nav-btn" data-page="publishing"><span>◷</span> Publications</button>
+  <button class="nav-btn" data-page="analytics"><span>▥</span> Statistiques</button>
+
+  <div class="menu-label">MON ESPACE</div>
+  <button class="nav-btn" data-page="creations"><span>▣</span> Mes créations</button>
+  <button class="nav-btn" data-page="subscription"><span>◇</span> Abonnement</button>
+
+  <div class="sidebar-bottom">
+    <button class="nav-btn" data-page="profile"><span>♙</span> Mon profil</button>
+    <button class="nav-btn" data-page="settings"><span>⚙</span> Paramètres</button>
+    <button class="nav-btn" data-page="help"><span>?</span> Aide & assistance</button>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+      <div>
+        <h2 id="pageTitle">Tableau de bord</h2>
+        <p>Votre studio intelligent de création de contenu.</p>
+      </div>
+    </div>
+    <div class="profile">♙ <strong>Mon compte</strong></div>
+  </header>
+
+  <section class="page active" id="home">
+    <div class="hero">
+      <p class="gold">BIENVENUE DANS VOTRE STUDIO IA</p>
+      <h2>Donnez vie à vos <span class="gold">idées.</span></h2>
+      <p>Créez des films, des séries, des chansons et des vidéos. Préparez vos publications sur vos réseaux sociaux depuis un seul espace.</p>
+      <button class="btn" onclick="showPage('viral')">Commencer à créer →</button>
+    </div>
+
+    <div class="stats">
+      <div class="card"><div class="stat-icon">🎬</div><div class="stat-number">0</div><div class="muted">Vidéos créées</div></div>
+      <div class="card"><div class="stat-icon">♫</div><div class="stat-number">0</div><div class="muted">Chansons créées</div></div>
+      <div class="card"><div class="stat-icon">◷</div><div class="stat-number">0</div><div class="muted">Publications prévues</div></div>
+      <div class="card"><div class="stat-icon">◎</div><div class="stat-number">0</div><div class="muted">Réseaux connectés</div></div>
+    </div>
+
+    <h3 class="section-title">Votre studio de création</h3>
+    <div class="grid">
+      <div class="card feature" onclick="showPage('cinema')"><div class="symbol">🎬</div><h3>AI CINEMA</h3><p>Créer des films, des histoires et des séries.</p></div>
+      <div class="card feature" onclick="showPage('music')"><div class="symbol">🎵</div><h3>AI MUSIC</h3><p>Composer des chansons et des sons originaux.</p></div>
+      <div class="card feature" onclick="showPage('clips')"><div class="symbol">🎞</div><h3>AI CLIPS</h3><p>Transformer vos chansons en clips vidéo.</p></div>
+      <div class="card feature" onclick="showPage('viral')"><div class="symbol">⚡</div><h3>VIRAL FACTORY</h3><p>Créer des vidéos courtes pour les réseaux.</p></div>
+      <div class="card feature" onclick="showPage('social')"><div class="symbol">🌐</div><h3>RÉSEAUX SOCIAUX</h3><p>Gérer vos comptes depuis un seul espace.</p></div>
+      <div class="card feature" onclick="showPage('publishing')"><div class="symbol">📅</div><h3>AUTO PUBLISHER</h3><p>Préparer et programmer vos publications.</p></div>
+    </div>
+  </section>
+
+  <section class="page" id="cinema">
+    <div class="card form-card">
+      <h3>🎬 AI CINEMA</h3>
+      <p class="muted">Créez une histoire, un film ou une série avec l'IA.</p>
+      <div class="field"><label>Type de création</label><select><option>Série</option><option>Film</option><option>Documentaire</option><option>Histoire courte</option></select></div>
+      <div class="field"><label>Votre idée d'histoire</label><input placeholder="Ex : Une histoire d'amour et de trahison..."></div>
+      <div class="field"><label>Nombre d'épisodes</label><input type="number" min="1" value="10"></div>
+      <div class="field"><label>Langue</label><select><option>Français</option><option>Anglais</option><option>Autre</option></select></div>
+      <button class="btn" onclick="notify('Le module de génération IA sera connecté à notre serveur.')">Préparer mon projet</button>
+      <div class="notice">Le générateur de scénarios et de vidéos sera raccordé au moteur IA dans une prochaine étape.</div>
+    </div>
+  </section>
+
+  <section class="page" id="music">
+    <div class="card form-card">
+      <h3>♫ AI MUSIC STUDIO</h3>
+      <p class="muted">Imaginez et préparez votre prochaine chanson.</p>
+      <div class="field"><label>Style musical</label><select><option>Afrobeat</option><option>Amapiano</option><option>Rap / Drill</option><option>R&B</option><option>Gospel</option><option>Zouk</option><option>Traditionnel africain</option></select></div>
+      <div class="field"><label>Thème de la chanson</label><input placeholder="Ex : Amour, réussite, motivation..."></div>
+      <div class="field"><label>Langue</label><select><option>Français</option><option>Anglais</option><option>Fon</option><option>Yoruba</option><option>Plusieurs langues</option></select></div>
+      <button class="btn" onclick="notify('Le moteur de composition musicale sera connecté au serveur.')">Préparer ma chanson</button>
+    </div>
+  </section>
+
+  <section class="page" id="clips">
+    <div class="card form-card">
+      <h3>🎞 AI CLIPS</h3>
+      <p class="muted">Préparez un clip musical à partir de votre chanson.</p>
+      <div class="field"><label>Nom du projet</label><input placeholder="Nom de votre clip"></div>
+      <div class="field"><label>Style du clip</label><select><option>Cinématique</option><option>Romantique</option><option>Danse</option><option>Urbain</option><option>Traditionnel africain</option></select></div>
+      <div class="field"><label>Chanson source</label><input type="file" accept="audio/*"></div>
+      <button class="btn" onclick="notify('Le générateur de clips sera raccordé au moteur vidéo.')">Préparer mon clip</button>
+    </div>
+  </section>
+
+  <section class="page" id="viral">
+    <div class="card form-card">
+      <h3>⚡ VIRAL FACTORY</h3>
+      <p class="muted">Préparez vos vidéos courtes pour les réseaux sociaux.</p>
+      <div class="field"><label>Type de vidéo</label><select><option>Humour</option><option>Motivation</option><option>Histoire</option><option>Danse</option><option>Éducation</option><option>Tendance</option></select></div>
+      <div class="field"><label>Décrivez votre idée</label><input placeholder="Que voulez-vous créer ?"></div>
+      <div class="field"><label>Format</label><select><option>TikTok — 45 secondes</option><option>Facebook — 50 secondes</option><option>Instagram — 50 secondes</option><option>YouTube — format long</option></select></div>
+      <button class="btn" onclick="notify('Le moteur de création vidéo sera connecté au serveur.')">Préparer ma vidéo</button>
+    </div>
+  </section>
+
+  <section class="page" id="social">
+    <h3 class="section-title">Centre de connexion des réseaux</h3>
+    <p class="muted">Connectez plusieurs comptes sociaux à votre profil JOSVIRAL AI.</p>
+    <div class="social-grid">
+      <div class="card social"><div class="social-icon">♪</div><div class="social-info"><strong>TikTok</strong><div class="status">Non connecté</div></div><button class="btn small" onclick="notify('La connexion officielle TikTok sera activée après configuration OAuth.')">Connecter</button></div>
+      <div class="card social"><div class="social-icon">f</div><div class="social-info"><strong>Facebook</strong><div class="status">Non connecté</div></div><button class="btn small" onclick="notify('La connexion officielle Facebook sera activée après configuration OAuth.')">Connecter</button></div>
+      <div class="card social"><div class="social-icon">◎</div><div class="social-info"><strong>Instagram</strong><div class="status">Non connecté</div></div><button class="btn small" onclick="notify('La connexion officielle Instagram sera activée après configuration OAuth.')">Connecter</button></div>
+      <div class="card social"><div class="social-icon">▶</div><div class="social-info"><strong>YouTube</strong><div class="status">Non connecté</div></div><button class="btn small" onclick="notify('La connexion officielle YouTube sera activée après configuration OAuth.')">Connecter</button></div>
+    </div>
+    <div class="notice">La connexion réelle utilisera les autorisations officielles de chaque plateforme. Ne saisissez jamais vos mots de passe sociaux directement dans cette application.</div>
+  </section>
+
+  <section class="page" id="publishing">
+    <div class="card">
+      <h3>📅 Centre de publications</h3>
+      <p class="muted">Vos publications programmées apparaîtront ici.</p>
+      <div class="empty">Aucune publication programmée pour le moment.</div>
+      <button class="btn" onclick="notify('Le calendrier sera activé après la connexion du système de publication.')">Nouvelle publication</button>
+    </div>
+  </section>
+
+  <section class="page" id="analytics">
+    <div class="card"><h3>▥ Statistiques</h3><p class="muted">Les performances de vos comptes apparaîtront ici après leur connexion.</p><div class="empty">Aucune donnée disponible.</div></div>
+  </section>
+
+  <section class="page" id="creations">
+    <div class="card"><h3>▣ Mes créations</h3><p class="muted">Retrouvez vos films, épisodes, chansons et clips.</p><div class="empty">Votre bibliothèque est encore vide.</div></div>
+  </section>
+
+  <section class="page" id="subscription">
+    <div class="card"><h3>◇ Abonnement</h3><p class="muted">Gestion de votre formule JOSVIRAL AI.</p><div class="notice">Les offres et les paiements seront configurés ultérieurement.</div></div>
+  </section>
+
+  <section class="page" id="profile">
+    <div class="card form-card"><h3>♙ Mon profil</h3><div class="field"><label>Nom</label><input placeholder="Votre nom"></div><div class="field"><label>Email</label><input type="email" placeholder="Votre adresse email"></div><button class="btn" onclick="notify('Le profil sera enregistré avec le système de comptes.')">Enregistrer</button></div>
+  </section>
+
+  <section class="page" id="settings">
+    <div class="card">
+      <h3>⚙ Paramètres</h3>
+      <div class="setting-row"><div><strong>Notifications</strong><div class="muted">Alertes et informations</div></div><input class="toggle" type="checkbox" checked></div>
+      <div class="setting-row"><div><strong>Lecture automatique</strong><div class="muted">Aperçu des créations</div></div><input class="toggle" type="checkbox"></div>
+      <div class="setting-row"><div><strong>Thème sombre</strong><div class="muted">Apparence de l'application</div></div><input class="toggle" type="checkbox" checked></div>
+      <div class="field"><label>Langue de l'application</label><select><option>Français</option><option>English</option></select></div>
+    </div>
+  </section>
+
+  <section class="page" id="help">
+    <div class="card"><h3>Centre d'assistance</h3><p class="muted">Besoin d'aide avec JOSVIRAL AI ?</p><p>La documentation et le support seront disponibles ici.</p></div>
+  </section>
+
+</main>
+</div>
+<div id="toast"></div>
+<script>
+const titles={
+home:"Tableau de bord",cinema:"Films & séries",music:"Studio musical",
+clips:"Clips vidéo",viral:"Viral Factory",social:"Réseaux sociaux",
+publishing:"Publications",analytics:"Statistiques",creations:"Mes créations",
+subscription:"Abonnement",profile:"Mon profil",settings:"Paramètres",help:"Aide & assistance"
+};
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(!page)return;
+ page.classList.add("active");
+ document.querySelectorAll('[data-page="'+id+'"]').forEach(b=>b.classList.add("active"));
+ document.getElementById("pageTitle").textContent=titles[id]||"JOSVIRAL AI";
+ document.getElementById("sidebar").classList.remove("open");
+ window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-page]").forEach(btn=>{
+ btn.addEventListener("click",()=>showPage(btn.dataset.page));
+});
+document.getElementById("mobileMenu").addEventListener("click",()=>{
+ document.getElementById("sidebar").classList.toggle("open");
+});
+let toastTimer;
+function notify(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.style.display="block";
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.style.display="none",3500);
+}
+</script>
+</body>
+  </html>
+  
