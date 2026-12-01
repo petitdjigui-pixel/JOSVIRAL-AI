@@ -121,7 +121,9 @@ button{cursor:pointer}
   .social-grid{grid-template-columns:1fr}
 }
 </style>
-</head>
+</head> 
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0b14">
 <body>
 <div class="app">
 
@@ -292,6 +294,7 @@ button{cursor:pointer}
 </main>
 </div>
 <div id="toast"></div>
+</html>
 <script>
 const titles={
 home:"Tableau de bord",cinema:"Films & séries",music:"Studio musical",
@@ -326,6 +329,12 @@ function notify(message){
 }
 </script>
 </body>
-  </html>
-
-  
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("JOSVIRAL AI : application prête"))
+      .catch((error) => console.error("Erreur PWA :", error));
+  });
+}
+   
