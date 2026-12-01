@@ -328,6 +328,55 @@ function notify(message){
  toastTimer=setTimeout(()=>toast.style.display="none",3500);
 }
 </script>
+const JOSVIRAL_API =
+  "https://josviral-ai.jospindjigui8.workers.dev";
+
+async function connectJOSVIRALServer() {
+  try {
+    const response = await fetch(
+      `${JOSVIRAL_API}/api/health`
+    );
+
+    if (!response.ok) {
+      throw new Error("Serveur indisponible");
+    }
+
+    const result = await response.json();
+
+    if (result.success && result.status === "online") {
+      console.log("JOSVIRAL AI : serveur connecté");
+
+      const modulesResponse = await fetch(
+        `${JOSVIRAL_API}/api/creation/types`
+      );
+
+      const modules = await modulesResponse.json();
+
+      window.JOSVIRAL_SERVER = {
+        connected: true,
+        modules: modules.creations
+      };
+
+      console.log("Modules disponibles :", modules.creations);
+
+      return true;
+    }
+
+    throw new Error("Réponse invalide");
+  } catch (error) {
+    console.error("Connexion JOSVIRAL AI :", error);
+
+    window.JOSVIRAL_SERVER = {
+      connected: false,
+      modules: {}
+    };
+
+    return false;
+  }
+}
+
+connectJOSVIRALServer();
+
 </body>
   <script>
 if ("serviceWorker" in navigator) {
