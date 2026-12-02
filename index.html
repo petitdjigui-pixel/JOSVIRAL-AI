@@ -229,16 +229,57 @@ button{cursor:pointer}
     </div>
   </section>
 
-  <section class="page" id="viral">
-    <div class="card form-card">
-      <h3>⚡ VIRAL FACTORY</h3>
-      <p class="muted">Préparez vos vidéos courtes pour les réseaux sociaux.</p>
-      <div class="field"><label>Type de vidéo</label><select><option>Humour</option><option>Motivation</option><option>Histoire</option><option>Danse</option><option>Éducation</option><option>Tendance</option></select></div>
-      <div class="field"><label>Décrivez votre idée</label><input placeholder="Que voulez-vous créer ?"></div>
-      <div class="field"><label>Format</label><select><option>TikTok — 45 secondes</option><option>Facebook — 50 secondes</option><option>Instagram — 50 secondes</option><option>YouTube — format long</option></select></div>
-      <button class="btn" onclick="notify('Le moteur de création vidéo sera connecté au serveur.')">Préparer ma vidéo</button>
+  
+<section class="page" id="viral">
+  <div class="card form-card">
+    <h3>⚡ VIRAL FACTORY</h3>
+    <p class="muted">
+      Préparez vos vidéos courtes pour les réseaux sociaux avec JOSVIRAL AI.
+    </p>
+
+    <div class="field">
+      <label>Type de vidéo</label>
+      <select id="viralType">
+        <option>Humour</option>
+        <option>Motivation</option>
+        <option>Histoire</option>
+        <option>Éducation</option>
+        <option>Danse</option>
+        <option>Actualité</option>
+        <option>Business</option>
+      </select>
     </div>
-  </section>
+
+    <div class="field">
+      <label>Décrivez votre idée</label>
+      <textarea id="viralPrompt" placeholder="Décrivez la vidéo que vous souhaitez créer..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Plateforme cible</label>
+      <select id="viralPlatform">
+        <option>TikTok</option>
+        <option>Facebook</option>
+        <option>Instagram</option>
+        <option>YouTube</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Format</label>
+      <select id="viralDuration">
+        <option value="45 secondes">45 secondes</option>
+        <option value="50 secondes">50 secondes</option>
+        <option value="1 minute">1 minute</option>
+        <option value="2 minutes">2 minutes</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="submitViralVideo()">
+      🚀 Envoyer ma demande
+    </button>
+  </div>
+</section>
 
   <section class="page" id="social">
     <h3 class="section-title">Centre de connexion des réseaux</h3>
