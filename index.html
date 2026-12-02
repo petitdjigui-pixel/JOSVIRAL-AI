@@ -360,9 +360,17 @@ document.querySelectorAll("[data-page]").forEach(btn=>{
 document.getElementById("mobileMenu").addEventListener("click",()=>{
  document.getElementById("sidebar").classList.toggle("open");
 });
-let toastTimer;
-function notify(message){
-  
+let toastTimer; 
+function notify(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 3500);
+}
+
 async function submitViralVideo() {
   const type = document.getElementById("viralType").value;
   const idea = document.getElementById("viralPrompt").value.trim();
@@ -407,20 +415,11 @@ Idée : ${idea}
     }
 
     notify("Demande reçue par JOSVIRAL AI !");
-
   } catch (error) {
     console.error(error);
     notify("Impossible d'envoyer la demande. Réessaie.");
   }
 }
-  
- const toast=document.getElementById("toast");
- toast.textContent=message;
- toast.style.display="block";
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>toast.style.display="none",3500);
-}
-</script>
 const JOSVIRAL_API =
   "https://josviral-ai.jospindjigui8.workers.dev";
 
@@ -469,6 +468,7 @@ async function connectJOSVIRALServer() {
 }
 
 connectJOSVIRALServer();
+</script>
 
 </body>
   <script>
