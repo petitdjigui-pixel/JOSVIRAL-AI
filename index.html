@@ -362,6 +362,58 @@ document.getElementById("mobileMenu").addEventListener("click",()=>{
 });
 let toastTimer;
 function notify(message){
+  
+async function submitViralVideo() {
+  const type = document.getElementById("viralType").value;
+  const idea = document.getElementById("viralPrompt").value.trim();
+  const platform = document.getElementById("viralPlatform").value;
+  const duration = document.getElementById("viralDuration").value;
+
+  if (!idea) {
+    notify("Décris d'abord ton idée de vidéo.");
+    return;
+  }
+
+  const prompt = `
+Type de vidéo : ${type}
+Plateforme : ${platform}
+Durée souhaitée : ${duration}
+Idée : ${idea}
+`;
+
+  try {
+    notify("Envoi de ta demande en cours...");
+
+    const response = await fetch(
+      `${JOSVIRAL_API}/api/creation/generate`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          type: "video",
+          prompt: prompt,
+          language: "fr",
+          duration: duration
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Erreur du serveur");
+    }
+
+    notify("Demande reçue par JOSVIRAL AI !");
+
+  } catch (error) {
+    console.error(error);
+    notify("Impossible d'envoyer la demande. Réessaie.");
+  }
+}
+  
  const toast=document.getElementById("toast");
  toast.textContent=message;
  toast.style.display="block";
